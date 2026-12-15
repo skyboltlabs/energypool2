@@ -25,32 +25,102 @@ const clientList = [
 ];
 
 export const Home: React.FC = () => {
-  const homeSchema = {
-    "@context": "https://schema.org",
-    "@type": "GeneralContractor",
-    "name": "Energy Pool Investments",
-    "url": "https://energypool.co.zw",
-    "logo": "https://energypool.co.zw/logo.png",
-    "sameAs": [
-      "https://facebook.com/energypool",
-      "https://instagram.com/energypool"
-    ],
-    "contactPoint": {
-      "@type": "ContactPoint",
+  const homeSchema = [
+    {
+      "@context": "https://schema.org",
+      "@type": "HomeAndConstructionBusiness",
+      "name": "Energy Pool Investments",
+      "url": "https://energypool.co.zw",
+      "image": "https://raw.githubusercontent.com/skyboltlabs/energypool2/refs/heads/main/assets/roof_torch.jpg",
       "telephone": "+263-773-768-592",
-      "contactType": "sales",
-      "areaServed": "ZW",
-      "availableLanguage": "English"
+      "email": "obertmandigo10@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "8278 Kirkman Gardens, Westlea",
+        "addressLocality": "Harare",
+        "addressRegion": "Harare",
+        "addressCountry": "ZW"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -17.8252,
+        "longitude": 31.0335
+      },
+      "areaServed": ["Harare", "Bulawayo", "Mutare", "Gweru", "Zimbabwe"],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "08:00",
+          "closes": "13:00"
+        }
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Core Construction & Maintenance Services",
+        "itemListElement": [
+          {
+            "@type": "OfferCatalog",
+            "name": "Waterproofing",
+            "itemListElement": [
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Deck Waterproofing" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Parapet & IBR Waterproofing" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Tile Roofs Waterproofing" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Retaining Walls Waterproofing" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Leaking Roofs, Walls & Foundations" } }
+            ]
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Painting",
+            "itemListElement": [
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Interior & Exterior Painting" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Roof Painting" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Crack Repairs & Wall Preparation" } }
+            ]
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Plumbing",
+            "itemListElement": [
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Leaks, Blockages & Installations" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Taps, Toilets & Pipes" } }
+            ]
+          }
+        ]
+      },
+      "description": "Leading specialists in Zimbabwe for Waterproofing (decks, parapet, IBR, tile roofs, retaining walls, foundations), Painting (interior, exterior, roofs, crack repairs), and Plumbing (leaks, blockages, taps, toilets & pipes)."
     },
-    "description": "Leading construction and maintenance specialists in Zimbabwe offering waterproofing, epoxy flooring, painting, and plumbing services."
-  };
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Energy Pool Investments",
+      "url": "https://energypool.co.zw"
+    }
+  ];
 
   return (
     <div className="overflow-hidden">
       <SEO 
-        title="Construction, Waterproofing & Maintenance Experts"
-        description="Energy Pool is Zimbabwe's premier contractor for torch-on waterproofing, industrial epoxy flooring, painting, and general building maintenance. 23+ years experience."
-        keywords={["General Contractor Zimbabwe", "Building Maintenance", "Industrial Flooring", "Waterproofing Specialists"]}
+        title="Waterproofing, Painting, Plumbing & Construction Experts"
+        description="Energy Pool is Zimbabwe's trusted specialist for Deck, Parapet, IBR & Tile Roof Waterproofing, Retaining Walls, Interior/Exterior & Roof Painting, Crack Repairs, and Plumbing (Leaks, Blockages, Taps, Toilets & Pipes)."
+        keywords={[
+          "Waterproofing Specialists Zimbabwe",
+          "Deck Waterproofing Harare",
+          "Parapet & IBR Waterproofing",
+          "Tile Roofs Waterproofing",
+          "Retaining Walls Waterproofing",
+          "Interior & Exterior Painting Harare",
+          "Roof Painting Zimbabwe",
+          "Crack Repairs & Wall Preparation",
+          "Plumbing Leaks Blockages Harare"
+        ]}
         schema={homeSchema}
       />
 

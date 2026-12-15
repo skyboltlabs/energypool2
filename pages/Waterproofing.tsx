@@ -5,12 +5,45 @@ import { Droplets, CheckCircle2, ShieldAlert, Umbrella, Layers, Sun, PenTool, Ch
 import { SEO } from '../components/SEO';
 
 export const Waterproofing: React.FC = () => {
+  const waterproofingSchema = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "Waterproofing Specialists",
+      "provider": {
+        "@type": "HomeAndConstructionBusiness",
+        "name": "Energy Pool Investments",
+        "telephone": "+263-773-768-592",
+        "url": "https://energypool.co.zw"
+      },
+      "areaServed": "Zimbabwe",
+      "serviceType": [
+        "Deck Waterproofing",
+        "Parapet & IBR Waterproofing",
+        "Tile Roofs Waterproofing",
+        "Retaining Walls Waterproofing",
+        "Leaking Roofs, Walls & Foundations"
+      ],
+      "description": "Industrial torch-on bitumen and membrane waterproofing for concrete decks, parapet walls, IBR roofs, tile roofs, retaining walls, and leaking foundations."
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://energypool.co.zw/" },
+        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://energypool.co.zw/services" },
+        { "@type": "ListItem", "position": 3, "name": "Waterproofing", "item": "https://energypool.co.zw/waterproofing" }
+      ]
+    }
+  ];
+
   return (
     <div className="pt-20">
       <SEO 
         title="Waterproofing Specialists - Decks, Roofs, Walls & Foundations"
         description="Expert waterproofing services in Zimbabwe: Deck waterproofing, parapet & IBR waterproofing, tile roofs, retaining walls, and leaking roofs, walls & foundations."
         keywords={["Deck Waterproofing", "Parapet & IBR Waterproofing", "Tile Roof Waterproofing", "Retaining Walls Waterproofing", "Leaking Roofs Walls Foundations"]}
+        schema={waterproofingSchema}
       />
       {/* Hero */}
       <section className="relative h-[70vh] min-h-[500px] flex items-center">

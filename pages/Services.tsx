@@ -99,12 +99,47 @@ const secondaryServices = [
 ];
 
 export const Services: React.FC = () => {
+  const servicesSchema = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "Waterproofing, Painting & Plumbing Services",
+      "provider": {
+        "@type": "HomeAndConstructionBusiness",
+        "name": "Energy Pool Investments",
+        "telephone": "+263-773-768-592",
+        "url": "https://energypool.co.zw"
+      },
+      "areaServed": "Zimbabwe",
+      "description": "Expert Deck, Parapet & IBR Waterproofing, Tile Roofs, Retaining Walls, Leaking Roofs, Walls & Foundations, Interior & Exterior Painting, Roof Painting, Crack Repairs, and Plumbing (Leaks, Blockages, Taps, Toilets & Pipes)."
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://energypool.co.zw/" },
+        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://energypool.co.zw/services" }
+      ]
+    }
+  ];
+
   return (
     <div className="pt-20">
       <SEO 
-        title="Our Services - Waterproofing, Painting & Plumbing"
-        description="Comprehensive maintenance services including Epoxy Flooring, Razor Wire installation, Suspended Ceilings, and Industrial Plumbing in Zimbabwe."
-        keywords={["Epoxy Flooring Harare", "Razor Wire Installers", "Plumbers Zimbabwe", "Industrial Painting"]}
+        title="Waterproofing, Painting & Plumbing Services"
+        description="Specialist services in Zimbabwe: Deck, Parapet & IBR Waterproofing, Tile Roofs, Retaining Walls, Interior & Exterior Painting, Roof Painting, Crack Repairs, Plumbing, Epoxy Flooring & Ceilings."
+        keywords={[
+          "Deck Waterproofing",
+          "Parapet & IBR Waterproofing",
+          "Tile Roofs",
+          "Retaining Walls",
+          "Interior & Exterior Painting",
+          "Roof Painting",
+          "Crack Repairs & Wall Preparation",
+          "Plumbing Leaks Blockages",
+          "Taps Toilets & Pipes"
+        ]}
+        schema={servicesSchema}
       />
       {/* Header */}
       <div className="bg-slate-900 py-24 relative overflow-hidden">

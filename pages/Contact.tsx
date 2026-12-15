@@ -42,41 +42,90 @@ export const Contact: React.FC = () => {
     setSubmittedUrl(whatsappUrl);
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   };
-  const contactSchema = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Energy Pool Investments",
-    "image": "https://picsum.photos/seed/ep_social/1200/600",
-    "telephone": "+263-773-768-592",
-    "email": "obertmandigo10@gmail.com",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "8278 Kirkman Gardens, Westlea",
-      "addressLocality": "Harare",
-      "addressRegion": "Harare",
-      "addressCountry": "ZW"
-    },
-    "openingHoursSpecification": [
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        "opens": "08:00",
-        "closes": "17:00"
+  const contactSchema = [
+    {
+      "@context": "https://schema.org",
+      "@type": "HomeAndConstructionBusiness",
+      "name": "Energy Pool Investments",
+      "image": "https://raw.githubusercontent.com/skyboltlabs/energypool2/refs/heads/main/assets/roof_torch.jpg",
+      "url": "https://energypool.co.zw/contact",
+      "telephone": "+263-773-768-592",
+      "email": "obertmandigo10@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "8278 Kirkman Gardens, Westlea",
+        "addressLocality": "Harare",
+        "addressRegion": "Harare",
+        "addressCountry": "ZW"
       },
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": "Saturday",
-        "opens": "08:00",
-        "closes": "13:00"
-      }
-    ],
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": -17.82, // Approx Harare coords, strictly illustrative
-      "longitude": 31.05
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "08:00",
+          "closes": "13:00"
+        }
+      ],
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -17.8252,
+        "longitude": 31.0335
+      },
+      "priceRange": "$$"
     },
-    "priceRange": "$$"
-  };
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do you operate outside of Harare?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, Energy Pool operates nationwide across Zimbabwe. We have successfully completed projects in Bulawayo, Mutare, Gweru, and other major centers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What warranty do you offer on waterproofing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We offer a comprehensive workmanship and material warranty on our torch-on waterproofing systems, typically ranging from 5 to 10 years depending on the specific product specification."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are you registered with NSSA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Absolutely. We are fully registered with NSSA and adhere to strict safety protocols. Our team undergoes regular safety induction and training."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you handle large industrial steel structures?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, steel structures are our core expertise. We handle everything from design and fabrication to on-site erection for warehouses, factories, and commercial centers."
+          }
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://energypool.co.zw/" },
+        { "@type": "ListItem", "position": 2, "name": "Contact", "item": "https://energypool.co.zw/contact" }
+      ]
+    }
+  ];
 
   return (
     <div className="pt-20">

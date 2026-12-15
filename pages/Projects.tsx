@@ -33,12 +33,22 @@ export const Projects: React.FC = () => {
     ? projects 
     : projects.filter(p => p.category === filter);
 
+  const projectsSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://energypool.co.zw/" },
+      { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://energypool.co.zw/projects" }
+    ]
+  };
+
   return (
     <div className="pt-20 bg-slate-50 min-h-screen">
       <SEO 
         title="Our Projects & Portfolio"
-        description="View our portfolio of successful construction and maintenance projects, including waterproofing for Turnall, Cresta Hotels, and epoxy flooring for industrial clients."
-        keywords={["Construction Portfolio Zimbabwe", "Waterproofing Projects", "Industrial Flooring Gallery", "Building Renovation Examples"]}
+        description="View Energy Pool's portfolio of waterproofing, painting, plumbing, and epoxy flooring projects for Turnall, Cresta Hotels, Delta Beverages, and residential clients across Zimbabwe."
+        keywords={["Waterproofing Projects Zimbabwe", "Painting & Epoxy Portfolio", "Plumbing Projects Harare", "Building Renovation Examples"]}
+        schema={projectsSchema}
       />
       <div className="bg-slate-900 text-white py-20 relative overflow-hidden">
         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/black-scales.png')] opacity-30"></div>

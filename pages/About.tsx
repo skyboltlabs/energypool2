@@ -4,12 +4,22 @@ import { Check, Target, Eye, HardHat, Award, Quote, Truck, Anchor, Briefcase, Bu
 import { SEO } from '../components/SEO';
 
 export const About: React.FC = () => {
+  const aboutSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://energypool.co.zw/" },
+      { "@type": "ListItem", "position": 2, "name": "About Us", "item": "https://energypool.co.zw/about" }
+    ]
+  };
+
   return (
     <div className="pt-20">
       <SEO 
-        title="About Us - Leading Construction Company"
-        description="Learn about Energy Pool's journey as Zimbabwe's leading maintenance contractor. Registered with NSSA and committed to excellence."
-        keywords={["Construction History Zimbabwe", "Energy Pool Profile", "Building Contractors Harare", "Reliable Construction Company"]}
+        title="About Us - Waterproofing, Painting & Plumbing Specialists"
+        description="Learn about Energy Pool's 23+ year journey as Zimbabwe's trusted waterproofing, painting, plumbing, and building maintenance contractor. Registered with NSSA."
+        keywords={["Construction History Zimbabwe", "Energy Pool Profile", "Waterproofing Contractors Harare", "NSSA Registered Contractor"]}
+        schema={aboutSchema}
       />
       {/* Header */}
       <div className="relative bg-slate-900 py-32 overflow-hidden">
