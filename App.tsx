@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { Logo } from './components/Logo';
+import { WhatsAppButton } from './components/WhatsAppButton';
 
 // Lazy Load Pages to reduce initial bundle size
 // We adapt named exports to default exports for React.lazy
@@ -14,10 +15,20 @@ const Contact = React.lazy(() => import('./pages/Contact').then(module => ({ def
 const Waterproofing = React.lazy(() => import('./pages/Waterproofing').then(module => ({ default: module.Waterproofing })));
 
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
+    if (hash) {
+      const targetId = hash.replace('#', '');
+      const timer = setTimeout(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 100);
+      return () => clearTimeout(timer);
+    }
     window.scrollTo(0, 0);
-  }, [pathname]);
+  }, [pathname, hash]);
   return null;
 };
 
@@ -55,6 +66,7 @@ const App: React.FC = () => {
           </Suspense>
         </main>
         <Footer />
+        <WhatsAppButton />
       </div>
     </Router>
   );

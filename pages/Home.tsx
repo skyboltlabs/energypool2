@@ -71,7 +71,7 @@ export const Home: React.FC = () => {
           <div className="absolute inset-0 bg-gradient-to-r from-slate-900/95 via-slate-900/70 to-slate-900/20"></div>
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
           <motion.div 
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
@@ -116,7 +116,7 @@ export const Home: React.FC = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1, y: [0, 10, 0] }}
           transition={{ delay: 1, duration: 2, repeat: Infinity }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/50 flex flex-col items-center gap-2"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/50 hidden sm:flex flex-col items-center gap-2"
         >
           <span className="text-[10px] uppercase tracking-widest">Scroll</span>
           <div className="w-[1px] h-12 bg-gradient-to-b from-white/50 to-transparent"></div>
@@ -221,7 +221,7 @@ export const Home: React.FC = () => {
       {/* Services Highlight */}
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
             <div className="max-w-2xl">
               <h2 className="text-sm font-bold text-teal-600 uppercase tracking-widest mb-3">Our Core Expertise</h2>
               <h3 className="text-4xl md:text-5xl font-serif font-bold text-slate-900">Waterproofing, Painting & Plumbing</h3>
@@ -418,17 +418,19 @@ const ExpertiseCard: React.FC<{ icon: React.ReactNode, title: string, subtitle: 
 );
 
 const ServiceCard: React.FC<{ icon: React.ReactNode, title: string, description: string, link: string, highlight?: boolean, image: string }> = ({ icon, title, description, link, highlight, image }) => (
-  <Link to={link} className="group relative block h-full overflow-hidden rounded-lg shadow-sm hover:shadow-xl transition-all duration-500 bg-white">
-    <div className="h-48 overflow-hidden">
+  <Link to={link} className="group relative flex flex-col h-full overflow-hidden rounded-lg shadow-sm hover:shadow-xl transition-all duration-500 bg-white border border-slate-100">
+    <div className="h-48 overflow-hidden flex-shrink-0">
       <img src={image} alt={title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
     </div>
-    <div className="p-8 relative">
+    <div className="p-8 relative flex-grow flex flex-col justify-between">
       <div className={`absolute -top-8 left-8 p-4 rounded shadow-lg ${highlight ? 'bg-teal-600 text-white' : 'bg-white text-teal-600'}`}>
         {icon}
       </div>
-      <h4 className="mt-6 text-2xl font-serif font-bold text-slate-900 mb-3 group-hover:text-teal-700 transition-colors">{title}</h4>
-      <p className="text-slate-600 mb-6 leading-relaxed line-clamp-3">{description}</p>
-      <div className="flex items-center text-sm font-bold text-teal-600 group-hover:gap-2 transition-all">
+      <div>
+        <h4 className="mt-6 text-2xl font-serif font-bold text-slate-900 mb-3 group-hover:text-teal-700 transition-colors">{title}</h4>
+        <p className="text-slate-600 mb-6 leading-relaxed">{description}</p>
+      </div>
+      <div className="flex items-center text-sm font-bold text-teal-600 group-hover:gap-2 transition-all pt-4 border-t border-slate-100">
         Learn More <ArrowRight className="w-4 h-4 ml-2" />
       </div>
     </div>

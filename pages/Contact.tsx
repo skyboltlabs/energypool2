@@ -1,10 +1,47 @@
 
-import React from 'react';
-import { Mail, Phone, MapPin, Clock, HelpCircle, ChevronDown, MessageSquare } from 'lucide-react';
-import { motion } from 'framer-motion';
+import React, { useState } from 'react';
+import { Mail, Phone, MapPin, Clock, HelpCircle, MessageSquare, CheckCircle2, ExternalLink } from 'lucide-react';
 import { SEO } from '../components/SEO';
 
+const WHATSAPP_NUMBER = '263773768592';
+
+const SERVICE_OPTIONS = [
+  'Waterproofing (Decks, Parapet/IBR, Tile Roofs, Walls & Foundations)',
+  'Painting (Interior/Exterior, Roofs, Crack Repairs & Wall Prep)',
+  'Plumbing (Leaks, Blockages, Installations, Taps, Toilets & Pipes)',
+  'Epoxy Flooring & Tiling',
+  'General Building Construction',
+  'Security (Razor Wire) & Ceilings',
+  'Other',
+];
+
 export const Contact: React.FC = () => {
+  const [fullName, setFullName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
+  const [location, setLocation] = useState('');
+  const [service, setService] = useState(SERVICE_OPTIONS[0]);
+  const [details, setDetails] = useState('');
+  const [submittedUrl, setSubmittedUrl] = useState<string | null>(null);
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const lines = [
+      'Hello Energy Pool, I would like to request a quote:',
+      '',
+      `*Name:* ${fullName.trim()}`,
+      `*Phone:* ${phone.trim()}`,
+      email.trim() ? `*Email:* ${email.trim()}` : null,
+      location.trim() ? `*Location:* ${location.trim()}` : null,
+      `*Service Required:* ${service}`,
+      `*Project Details:* ${details.trim()}`,
+    ].filter((line): line is string => line !== null);
+
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+    setSubmittedUrl(whatsappUrl);
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+  };
   const contactSchema = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -128,38 +165,108 @@ export const Contact: React.FC = () => {
                 <div className="absolute top-0 right-0 w-32 h-32 bg-teal-50 rounded-bl-full -z-10"></div>
                 
                 <h3 className="text-2xl font-serif font-bold text-slate-900 mb-2">Request a Quote</h3>
-                <p className="text-slate-500 mb-8 text-sm">Fill out the form below and we will get back to you within 24 hours.</p>
+                <p className="text-slate-500 mb-8 text-sm">Fill out the form below to send your project details directly to our WhatsApp (+263 773 768 592).</p>
                 
-                <form className="space-y-5">
+                <form onSubmit={handleSubmit} className="space-y-5">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                         <div className="space-y-1">
-                            <label className="block text-xs font-bold uppercase tracking-wider text-slate-500">Full Name</label>
-                            <input type="text" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-sm focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all" placeholder="John Doe" />
+                            <label htmlFor="contact-name" className="block text-xs font-bold uppercase tracking-wider text-slate-500">Full Name *</label>
+                            <input
+                              id="contact-name"
+                              type="text"
+                              required
+                              value={fullName}
+                              onChange={(e) => setFullName(e.target.value)}
+                              className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-sm focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all"
+                              placeholder="John Doe"
+                            />
                         </div>
                         <div className="space-y-1">
-                            <label className="block text-xs font-bold uppercase tracking-wider text-slate-500">Phone Number</label>
-                            <input type="tel" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-sm focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all" placeholder="+263..." />
+                            <label htmlFor="contact-phone" className="block text-xs font-bold uppercase tracking-wider text-slate-500">Phone Number *</label>
+                            <input
+                              id="contact-phone"
+                              type="tel"
+                              required
+                              value={phone}
+                              onChange={(e) => setPhone(e.target.value)}
+                              className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-sm focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all"
+                              placeholder="+263..."
+                            />
+                        </div>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div className="space-y-1">
+                            <label htmlFor="contact-email" className="block text-xs font-bold uppercase tracking-wider text-slate-500">Email Address</label>
+                            <input
+                              id="contact-email"
+                              type="email"
+                              value={email}
+                              onChange={(e) => setEmail(e.target.value)}
+                              className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-sm focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all"
+                              placeholder="you@example.com"
+                            />
+                        </div>
+                        <div className="space-y-1">
+                            <label htmlFor="contact-location" className="block text-xs font-bold uppercase tracking-wider text-slate-500">Property Location</label>
+                            <input
+                              id="contact-location"
+                              type="text"
+                              value={location}
+                              onChange={(e) => setLocation(e.target.value)}
+                              className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-sm focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all"
+                              placeholder="e.g. Borrowdale, Harare"
+                            />
                         </div>
                     </div>
                     <div className="space-y-1">
-                        <label className="block text-xs font-bold uppercase tracking-wider text-slate-500">Service Required</label>
-                        <select className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-sm focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all cursor-pointer">
-                            <option>Waterproofing (Decks, Parapet/IBR, Tile Roofs, Walls & Foundations)</option>
-                            <option>Painting (Interior/Exterior, Roofs, Crack Repairs & Wall Prep)</option>
-                            <option>Plumbing (Leaks, Blockages, Installations, Taps, Toilets & Pipes)</option>
-                            <option>Epoxy Flooring & Tiling</option>
-                            <option>General Building Construction</option>
-                            <option>Security (Razor Wire) & Ceilings</option>
-                            <option>Other</option>
+                        <label htmlFor="contact-service" className="block text-xs font-bold uppercase tracking-wider text-slate-500">Service Required *</label>
+                        <select
+                          id="contact-service"
+                          value={service}
+                          onChange={(e) => setService(e.target.value)}
+                          className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-sm focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all cursor-pointer"
+                        >
+                            {SERVICE_OPTIONS.map((opt) => (
+                              <option key={opt} value={opt}>{opt}</option>
+                            ))}
                         </select>
                     </div>
                     <div className="space-y-1">
-                        <label className="block text-xs font-bold uppercase tracking-wider text-slate-500">Project Details</label>
-                        <textarea rows={4} className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-sm focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all" placeholder="Tell us about your project requirements..."></textarea>
+                        <label htmlFor="contact-details" className="block text-xs font-bold uppercase tracking-wider text-slate-500">Project Details *</label>
+                        <textarea
+                          id="contact-details"
+                          rows={4}
+                          required
+                          value={details}
+                          onChange={(e) => setDetails(e.target.value)}
+                          className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-sm focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all"
+                          placeholder="Tell us about your project requirements..."
+                        ></textarea>
                     </div>
-                    <button type="button" className="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-4 rounded-sm transition-all shadow-lg hover:shadow-teal-500/30 flex items-center justify-center gap-2">
-                        <MessageSquare className="w-4 h-4" /> Send Message
+                    <button type="submit" className="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold py-4 rounded-sm transition-all shadow-lg hover:shadow-emerald-500/30 flex items-center justify-center gap-2 cursor-pointer">
+                        <MessageSquare className="w-5 h-5" /> Send via WhatsApp
                     </button>
+
+                    {submittedUrl && (
+                      <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-sm text-sm text-emerald-900 flex items-start gap-3">
+                        <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
+                        <div>
+                          <p className="font-semibold">Your quote details are ready in WhatsApp.</p>
+                          <p className="text-emerald-700 mt-1">
+                            If WhatsApp did not open automatically,{' '}
+                            <a
+                              href={submittedUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="underline font-bold inline-flex items-center gap-1 hover:text-emerald-950"
+                            >
+                              click here to open WhatsApp <ExternalLink className="w-3.5 h-3.5" />
+                            </a>
+                            .
+                          </p>
+                        </div>
+                      </div>
+                    )}
                 </form>
              </div>
           </div>
