@@ -8,9 +8,9 @@ export const Waterproofing: React.FC = () => {
   return (
     <div className="pt-20">
       <SEO 
-        title="Roof Waterproofing & Torch-on Specialists"
-        description="Expert roof waterproofing services in Zimbabwe. We use industrial torch-on bitumen membranes to fix roof leaks on concrete decks and flat roofs. 10-year warranty."
-        keywords={["Roof Waterproofing Zimbabwe", "Torch-on Waterproofing", "Roof Leak Repair Harare", "Bitumen Waterproofing", "Concrete Deck Sealing"]}
+        title="Waterproofing Specialists - Decks, Roofs, Walls & Foundations"
+        description="Expert waterproofing services in Zimbabwe: Deck waterproofing, parapet & IBR waterproofing, tile roofs, retaining walls, and leaking roofs, walls & foundations."
+        keywords={["Deck Waterproofing", "Parapet & IBR Waterproofing", "Tile Roof Waterproofing", "Retaining Walls Waterproofing", "Leaking Roofs Walls Foundations"]}
       />
       {/* Hero */}
       <section className="relative h-[70vh] min-h-[500px] flex items-center">
@@ -89,23 +89,33 @@ export const Waterproofing: React.FC = () => {
                 <div>
                     <h2 className="text-3xl font-serif font-bold text-slate-900 mb-6">Comprehensive Waterproofing Solutions</h2>
                     <p className="text-slate-600 mb-8 text-lg leading-relaxed">
-                        We don't just patch holes; we engineer solutions. Whether it's a flat concrete deck, an IBR steel roof, or a tiled residence, we have the specific product and expertise for the job.
+                        We don't just patch holes; we engineer permanent moisture barriers. From concrete decks and parapet walls to IBR roofs, tile roofs, retaining walls, and leaking foundations, we have the specialist systems for every structure.
                     </p>
                     <div className="space-y-6">
                         <ServiceItem 
-                            icon={<Droplets />} 
-                            title="Torch-on Systems" 
-                            desc="The gold standard for flat roofs. A heat-fused bitumen layer that is durable and UV resistant."
-                        />
-                         <ServiceItem 
-                            icon={<Umbrella />} 
-                            title="Roof Maintenance" 
-                            desc="Regular cleaning, coating, and minor repairs to extend the lifespan of your roof."
-                        />
-                         <ServiceItem 
                             icon={<Layers />} 
-                            title="Guttering & Flashings" 
-                            desc="Ensuring proper water drainage to prevent pooling and structural damage."
+                            title="Deck Waterproofing" 
+                            desc="Heavy-duty torch-on bitumen and elastomeric membrane systems engineered for flat concrete decks, balconies, and trafficable rooftops."
+                        />
+                        <ServiceItem 
+                            icon={<Umbrella />} 
+                            title="Parapet & IBR Waterproofing" 
+                            desc="Precision flashing, joint sealing, and protective coatings for parapet walls, IBR steel sheeting, and box gutters."
+                        />
+                        <ServiceItem 
+                            icon={<Sun />} 
+                            title="Tile Roofs" 
+                            desc="Full tile roof leak detection, ridge cap re-bedding, underlayment repairs, and breathable waterproof roof coatings."
+                        />
+                        <ServiceItem 
+                            icon={<ShieldAlert />} 
+                            title="Retaining Walls" 
+                            desc="Positive and negative side tanking, drainage protection, and subterranean barrier coatings to stop hydrostatic seepage."
+                        />
+                        <ServiceItem 
+                            icon={<Droplets />} 
+                            title="Leaking Roofs, Walls & Foundations" 
+                            desc="Root-cause diagnosis and permanent sealing for active roof leaks, damp exterior walls, rising damp, and basement foundations."
                         />
                     </div>
                 </div>

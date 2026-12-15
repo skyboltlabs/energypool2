@@ -45,13 +45,12 @@ export const Footer: React.FC = () => {
               <span className="w-8 h-0.5 bg-teal-500 inline-block"></span> Core Trades
             </h3>
             <ul className="space-y-3 text-sm text-slate-400">
-              <li className="hover:text-white transition-colors">Building Construction</li>
-              <li className="hover:text-white transition-colors">Roof Waterproofing (Torch-on)</li>
-              <li className="hover:text-white transition-colors">Epoxy Flooring & Painting</li>
-              <li className="hover:text-white transition-colors">Plumbing & Guttering</li>
-              <li className="hover:text-white transition-colors">Ceilings & Partitioning</li>
-              <li className="hover:text-white transition-colors">Razor Wire Installation</li>
-              <li className="hover:text-white transition-colors">General Maintenance</li>
+              <li><Link to="/waterproofing" className="hover:text-white transition-colors">Waterproofing (Decks, IBR, Tile Roofs & Retaining Walls)</Link></li>
+              <li><Link to="/services#painting" className="hover:text-white transition-colors">Painting (Interior/Exterior, Roofs & Crack Repairs)</Link></li>
+              <li><Link to="/services#plumbing" className="hover:text-white transition-colors">Plumbing (Leaks, Blockages, Taps, Toilets & Pipes)</Link></li>
+              <li><Link to="/services#finishes" className="hover:text-white transition-colors">Industrial Epoxy Flooring</Link></li>
+              <li><Link to="/services#security" className="hover:text-white transition-colors">Ceilings & Razor Wire Security</Link></li>
+              <li><Link to="/services" className="hover:text-white transition-colors">Building Construction & Maintenance</Link></li>
             </ul>
           </div>
 

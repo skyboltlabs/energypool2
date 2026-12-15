@@ -90,7 +90,7 @@ export const Home: React.FC = () => {
             </h1>
             
             <p className="text-xl md:text-2xl text-slate-300 mb-10 max-w-2xl leading-relaxed font-light">
-              Specializing in Building Construction, Torch-on systems, Epoxy Flooring, Painting, Plumbing, and comprehensive industrial maintenance solutions.
+              Your trusted experts in Waterproofing, Painting, and Plumbing — alongside Building Construction, Epoxy Flooring, and comprehensive industrial maintenance.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-5">
@@ -223,16 +223,60 @@ export const Home: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
             <div className="max-w-2xl">
-              <h2 className="text-sm font-bold text-teal-600 uppercase tracking-widest mb-3">What We Do</h2>
-              <h3 className="text-4xl md:text-5xl font-serif font-bold text-slate-900">Specialized Trade Services</h3>
+              <h2 className="text-sm font-bold text-teal-600 uppercase tracking-widest mb-3">Our Core Expertise</h2>
+              <h3 className="text-4xl md:text-5xl font-serif font-bold text-slate-900">Waterproofing, Painting & Plumbing</h3>
+              <p className="text-slate-600 mt-4 text-lg font-light">
+                We are the specialists property owners and industrial clients rely on for lasting protection, flawless finishes, and dependable plumbing.
+              </p>
             </div>
             <Link to="/services" className="hidden md:inline-flex items-center text-slate-600 hover:text-teal-600 font-bold transition-colors">
               View All Services <ArrowRight className="w-5 h-5 ml-2" />
             </Link>
           </div>
 
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+            <ExpertiseCard
+              icon={<Droplets className="w-8 h-8" />}
+              title="Waterproofing"
+              subtitle="Complete moisture & leak protection"
+              image="https://raw.githubusercontent.com/skyboltlabs/energypool2/refs/heads/main/assets/roof_roller.jpg"
+              link="/waterproofing"
+              highlight
+              items={[
+                "Deck Waterproofing",
+                "Parapet & IBR Waterproofing",
+                "Tile Roofs",
+                "Retaining Walls",
+                "Leaking Roofs, Walls & Foundations"
+              ]}
+            />
+            <ExpertiseCard
+              icon={<PaintBucket className="w-8 h-8" />}
+              title="Painting"
+              subtitle="Durable, weatherproof finishes"
+              image="https://raw.githubusercontent.com/skyboltlabs/energypool2/refs/heads/main/assets/scaffold_painting.jpg"
+              link="/services#painting"
+              items={[
+                "Interior & Exterior Painting",
+                "Roof Painting",
+                "Crack Repairs & Wall Preparation"
+              ]}
+            />
+            <ExpertiseCard
+              icon={<Pipette className="w-8 h-8" />}
+              title="Plumbing"
+              subtitle="Fast repairs & full installations"
+              image="https://raw.githubusercontent.com/skyboltlabs/energypool2/refs/heads/main/assets/gutter_repair.jpg"
+              link="/services#plumbing"
+              items={[
+                "Leaks, Blockages & Installations",
+                "Taps, Toilets & Pipes"
+              ]}
+            />
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-             <ServiceCard 
+            <ServiceCard 
               icon={<Building2 className="w-10 h-10" />}
               title="Building Construction"
               description="Complete building services from foundation to roof, including new structures and major renovations."
@@ -240,27 +284,18 @@ export const Home: React.FC = () => {
               link="/services"
             />
             <ServiceCard 
-              icon={<Droplets className="w-10 h-10" />}
-              title="Waterproofing & Guttering"
-              description="Industrial torch-on systems, roof shingle repairs, and guttering installation to keep your property dry."
-              image="https://raw.githubusercontent.com/skyboltlabs/energypool2/refs/heads/main/assets/roof_roller.jpg"
-              link="/waterproofing"
-              highlight
+              icon={<Warehouse className="w-10 h-10" />}
+              title="Industrial Epoxy Flooring"
+              description="High-traffic, chemical-resistant epoxy flooring systems for warehouses, workshops, and garages."
+              image="https://raw.githubusercontent.com/skyboltlabs/energypool2/refs/heads/main/assets/epoxy_floor.jpg"
+              link="/services#finishes"
             />
             <ServiceCard 
-              icon={<PaintBucket className="w-10 h-10" />}
-              title="Painting & Epoxy"
-              description="High-traffic epoxy flooring and premium interior/exterior painting for commercial and industrial facilities."
-              image="https://raw.githubusercontent.com/skyboltlabs/energypool2/refs/heads/main/assets/epoxy_floor.jpg"
-              link="/services"
-            />
-             <ServiceCard 
               icon={<Wrench className="w-10 h-10" />}
-              title="General Maintenance"
-              description="Plumbing, ceilings, razor wire security, and comprehensive facility repairs."
+              title="Ceilings, Security & Maintenance"
+              description="IBR and suspended ceilings, razor wire security installations, guttering, and comprehensive facility repairs."
               image="https://raw.githubusercontent.com/skyboltlabs/energypool2/refs/heads/main/assets/ceiling_work.jpg"
-              link="/services"
-              
+              link="/services#security"
             />
           </div>
           
@@ -349,6 +384,37 @@ const StatItem: React.FC<{ number: string, label: string, icon: React.ReactNode 
     <div className="text-3xl md:text-4xl font-serif font-bold text-white mb-1">{number}</div>
     <div className="text-teal-400 text-xs uppercase tracking-widest">{label}</div>
   </div>
+);
+
+const ExpertiseCard: React.FC<{ icon: React.ReactNode, title: string, subtitle: string, items: string[], link: string, highlight?: boolean, image: string }> = ({ icon, title, subtitle, items, link, highlight, image }) => (
+  <Link to={link} className={`group flex flex-col h-full overflow-hidden rounded-xl transition-all duration-500 border ${highlight ? 'border-teal-500 shadow-xl ring-1 ring-teal-500/20 bg-slate-900 text-white' : 'border-slate-200 shadow-sm hover:shadow-xl bg-white text-slate-900'}`}>
+    <div className="h-52 overflow-hidden relative">
+      <img src={image} alt={title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
+      <div className={`absolute inset-0 bg-gradient-to-t ${highlight ? 'from-slate-900 via-slate-900/40' : 'from-slate-900/70 via-slate-900/20'} to-transparent`}></div>
+      <div className={`absolute bottom-4 left-6 flex items-center gap-3`}>
+        <div className={`p-3 rounded-lg shadow-lg ${highlight ? 'bg-teal-500 text-white' : 'bg-white text-teal-600'}`}>
+          {icon}
+        </div>
+        <div>
+          <h4 className="text-2xl font-serif font-bold text-white">{title}</h4>
+          <p className="text-xs uppercase tracking-wider text-teal-300 font-semibold">{subtitle}</p>
+        </div>
+      </div>
+    </div>
+    <div className="p-6 md:p-8 flex-grow flex flex-col justify-between">
+      <ul className="space-y-3 mb-6">
+        {items.map((item, idx) => (
+          <li key={idx} className="flex items-start gap-2.5 text-sm font-medium">
+            <CheckCircle2 className={`w-4 h-4 mt-0.5 flex-shrink-0 ${highlight ? 'text-teal-400' : 'text-teal-600'}`} />
+            <span className={highlight ? 'text-slate-200' : 'text-slate-700'}>{item}</span>
+          </li>
+        ))}
+      </ul>
+      <div className={`flex items-center text-sm font-bold group-hover:gap-2 transition-all pt-4 border-t ${highlight ? 'border-slate-800 text-teal-400' : 'border-slate-100 text-teal-600'}`}>
+        Explore {title} <ArrowRight className="w-4 h-4 ml-2" />
+      </div>
+    </div>
+  </Link>
 );
 
 const ServiceCard: React.FC<{ icon: React.ReactNode, title: string, description: string, link: string, highlight?: boolean, image: string }> = ({ icon, title, description, link, highlight, image }) => (

@@ -144,11 +144,12 @@ export const Contact: React.FC = () => {
                     <div className="space-y-1">
                         <label className="block text-xs font-bold uppercase tracking-wider text-slate-500">Service Required</label>
                         <select className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-sm focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all cursor-pointer">
-                            <option>Roof Waterproofing</option>
-                            <option>Steel Structure Fabrication</option>
-                            <option>General Construction</option>
-                            <option>Renovations & Tiling</option>
-                            <option>Plumbing & Ventilation</option>
+                            <option>Waterproofing (Decks, Parapet/IBR, Tile Roofs, Walls & Foundations)</option>
+                            <option>Painting (Interior/Exterior, Roofs, Crack Repairs & Wall Prep)</option>
+                            <option>Plumbing (Leaks, Blockages, Installations, Taps, Toilets & Pipes)</option>
+                            <option>Epoxy Flooring & Tiling</option>
+                            <option>General Building Construction</option>
+                            <option>Security (Razor Wire) & Ceilings</option>
                             <option>Other</option>
                         </select>
                     </div>

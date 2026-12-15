@@ -7,19 +7,56 @@ import { SEO } from '../components/SEO';
 
 const mainServices = [
   {
-    title: "Roof Waterproofing & Care",
-    desc: "Our core specialty. We utilize industrial-grade torch-on bitumen systems to seal flat roofs, concrete decks, and foundations. We also provide guttering installation and shingle roof repairs.",
-    features: ["Torch-on Waterproofing", "Roof Leak Repairs", "Guttering & Flashings", "Roof Shingles", "Concrete Deck Sealing", "Damp Proofing"],
+    title: "Waterproofing Specialists",
+    desc: "Our core specialty. We utilize industrial-grade torch-on bitumen systems and specialist membranes to protect concrete decks, parapet walls, IBR roofs, tile roofs, retaining walls, and foundations from leaks and rising damp.",
+    features: [
+      "Deck Waterproofing",
+      "Parapet & IBR Waterproofing",
+      "Tile Roofs",
+      "Retaining Walls",
+      "Leaking Roofs, Walls & Foundations",
+      "Torch-on Bitumen & Guttering"
+    ],
     icon: <Droplets className="w-6 h-6" />,
     image: "https://raw.githubusercontent.com/skyboltlabs/energypool2/refs/heads/main/assets/roof_roller.jpg",
     id: "waterproofing",
     link: "/waterproofing"
   },
   {
-    title: "Painting & Epoxy Flooring",
-    desc: "Enhance and protect your surfaces. We offer specialized epoxy flooring for industrial warehouses and garages, as well as premium interior and exterior painting services.",
-    features: ["Industrial Epoxy Flooring", "Interior/Exterior Painting", "Floor Tiling", "Surface Preparation", "Protective Coatings", "Road Marking"],
+    title: "Painting & Wall Preparation",
+    desc: "Flawless, long-lasting finishes for commercial, industrial, and residential properties. From thorough crack repairs and wall preparation to weather-resistant roof painting and interior/exterior coatings.",
+    features: [
+      "Interior & Exterior Painting",
+      "Roof Painting",
+      "Crack Repairs & Wall Preparation",
+      "Damp-Proof & Protective Coatings",
+      "High-Access & Scaffolding Work",
+      "Industrial & Commercial Finishes"
+    ],
     icon: <PaintBucket className="w-6 h-6" />,
+    image: "https://raw.githubusercontent.com/skyboltlabs/energypool2/refs/heads/main/assets/scaffold_painting.jpg",
+    id: "painting"
+  },
+  {
+    title: "Plumbing & Pipework",
+    desc: "Fast, reliable plumbing solutions for homes, offices, and industrial facilities. We handle everything from urgent leak detection and drain blockages to full pipework, taps, and toilet installations.",
+    features: [
+      "Leaks, Blockages & Installations",
+      "Taps, Toilets & Pipes",
+      "Industrial Pipe Ducting",
+      "Sanitary Ware Installation",
+      "Drainage & Guttering Systems",
+      "Emergency Plumbing Repairs"
+    ],
+    icon: <Pipette className="w-6 h-6" />,
+    image: "https://raw.githubusercontent.com/skyboltlabs/energypool2/refs/heads/main/assets/gutter_repair.jpg",
+    id: "plumbing"
+  },
+  {
+    title: "Industrial Epoxy Flooring",
+    desc: "Heavy-duty, seamless epoxy flooring systems engineered for warehouses, factories, workshops, and commercial garages requiring chemical and abrasion resistance.",
+    features: ["Industrial Epoxy Flooring", "Floor Tiling", "Surface Grinding & Prep", "Chemical-Resistant Coatings", "Warehouse Line & Road Marking", "Non-Slip Finishes"],
+    icon: <Layers className="w-6 h-6" />,
     image: "https://raw.githubusercontent.com/skyboltlabs/energypool2/refs/heads/main/assets/epoxy_floor.jpg",
     id: "finishes"
   },
@@ -30,14 +67,6 @@ const mainServices = [
     icon: <Scissors className="w-6 h-6" />,
     image: "https://raw.githubusercontent.com/skyboltlabs/energypool2/refs/heads/main/assets/ceiling_work.jpg",
     id: "security"
-  },
-  {
-    title: "Plumbing & Maintenance",
-    desc: "Complete utility maintenance. From pipe ducting and sanitary ware installation to factory ventilation and general repairs, we keep your facility running smoothly.",
-    features: ["Industrial Plumbing", "Pipe Ducting", "Factory Ventilation", "Sanitary Ware Install", "Air Conditioning Ducts", "General Repairs"],
-    icon: <Pipette className="w-6 h-6" />,
-    image: "https://raw.githubusercontent.com/skyboltlabs/energypool2/refs/heads/main/assets/gutter_repair.jpg",
-    id: "maintenance"
   }
 ];
 
@@ -93,7 +122,7 @@ export const Services: React.FC = () => {
       <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="space-y-32">
           {mainServices.map((service, index) => (
-            <div key={service.id} className={`flex flex-col lg:flex-row gap-16 items-center ${index % 2 === 1 ? 'lg:flex-row-reverse' : ''}`}>
+            <div id={service.id} key={service.id} className={`scroll-mt-28 flex flex-col lg:flex-row gap-16 items-center ${index % 2 === 1 ? 'lg:flex-row-reverse' : ''}`}>
               {/* Image Side */}
               <div className="w-full lg:w-1/2">
                 <motion.div 
